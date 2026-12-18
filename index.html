@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0B0E" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0B0E'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='%239B74FF'%3EJ.%3C/text%3E%3C/svg%3E" />
+  <title>Jellocat. — Event Booth Demo</title>
+  <style>
+    /* =========================================================
+       JELLOCAT. OBSIDIAN BLACK & ELECTRIC PURPLE DESIGN SYSTEM
+       100% Self-Contained · Zero External Dependencies
+       ========================================================= */
+    :root {
+      --bg: #0B0B0E;
+      --surface: #14141A;
+      --surface-2: #1B1B24;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.20);
+      --purple: #9B74FF;
+      --purple-deep: #7C4DFF;
+      --purple-light: #C4ADFF;
+      --purple-dim: rgba(155, 116, 255, 0.15);
+      --coral: #FF5C5C;
+      --coral-dim: rgba(255, 92, 92, 0.14);
+      --mint: #34D399;
+      --mint-dim: rgba(52, 211, 153, 0.14);
+      --amber: #FBBF24;
+      --amber-dim: rgba(251, 191, 36, 0.14);
+      --ink: #F7F7FA;
+      --muted: #A1A1B5;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(155, 116, 255, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* =========================================================
+       TOP HEADER & GLOBAL INDUSTRY BAR
+       ========================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 11, 14, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-row {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wordmark {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .wordmark span { color: var(--purple); }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--purple);
+      color: #0B0B0E;
+      box-shadow: 0 2px 12px rgba(155, 116, 255, 0.35);
+    }
+
+    .btn-lead {
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--purple);
+      color: var(--purple-light);
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-lead .badge {
+      background: var(--purple);
+      color: #0B0B0E;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .ind-strip {
+      border-top: 1px solid var(--border);
+      background: rgba(16, 16, 22, 0.96);
+    }
+
+    .ind-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ind-inner::-webkit-scrollbar { display: none; }
+
+    .ind-pill {
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .ind-pill.active {
+      background: var(--purple-dim);
+      border-color: var(--purple);
+      color: #F2ECFF;
+    }
+
+    /* =========================================================
+       PINNED SHRINKING MINI-TANK BAR (SCROLL-ACTIVATED)
+       ========================================================= */
+    .pinned-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      background: rgba(16, 16, 22, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid rgba(155, 116, 255, 0.45);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      transform: translateY(-115%);
+      transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+      pointer-events: none;
+    }
+    .pinned-bar.visible {
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .pinned-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mini-tank-wrap {
+      width: 76px;
+      height: 58px;
+      border-radius: 10px;
+      background: #0D0D12;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .mini-tank-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .pinned-stats {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pinned-row-top {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pinned-lift {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--purple-dim);
+      color: var(--purple-light);
+      border: 1px solid rgba(155, 116, 255, 0.4);
+    }
+
+    .pinned-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--purple);
+      color: #0B0B0E;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pinned-btn.reset {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* =========================================================
+       MAIN CONTAINER & SHARED REVENUE CONTROL
+       ========================================================= */
+    .main-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 14px 56px;
+    }
+
+    .demo-view { display: none; }
+    .demo-view.active { display: block; }
+
+    .visual-only .dollar-only { display: none !important; }
+    .visual-only-show { display: none; }
+    .visual-only .visual-only-show { display: inline; }
+
+    .rev-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .rev-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .rev-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-family: var(--font-mono);
+    }
+
+    .rev-readout-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      transition: border-color 0.15s ease;
+    }
+    .rev-readout-btn:hover { border-color: var(--purple); }
+
+    .rev-num {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .rev-num span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .tap-edit-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--purple-light);
+      background: var(--purple-dim);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .rev-inline-input {
+      width: 130px;
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1.5px solid var(--purple);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      outline: none;
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 480px) {
+      .preset-row { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .preset-btn {
+      min-height: 36px;
+      padding: 6px 4px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      transition: all 0.14s ease;
+    }
+    .preset-btn.active {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #0B0B0E;
+    }
+
+    .jc-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      outline: none;
+      cursor: pointer;
+    }
+    .jc-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--purple);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--purple);
+    }
+    .jc-slider::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--purple);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--purple);
+    }
+
+    /* =========================================================
+       TAB 1 · LEAKY PIPELINE
+       ========================================================= */
+    .tank-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .tank-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .src-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .src-badge:hover { border-color: var(--purple); color: var(--ink); }
+
+    .src-drawer {
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .src-drawer.open { display: block; }
+
+    .chip-toggle {
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .chip-toggle.active {
+      background: var(--purple-dim);
+      border-color: var(--purple);
+      color: var(--purple-light);
+    }
+
+    .tank-stage {
+      position: relative;
+      width: 100%;
+      height: 236px;
+      border-radius: var(--radius-md);
+      background: #0D0D12;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 768px) {
+      .tank-stage { height: 280px; }
+    }
+    .tank-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Tappable Spout Mini-Tags overlaid cleanly on right of tank */
+    .spout-tags {
+      position: absolute;
+      top: 34px;
+      bottom: 24px;
+      right: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .spout-tag {
+      pointer-events: auto;
+      min-width: 34px;
+      min-height: 30px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 92, 92, 0.18);
+      border: 1.5px solid var(--coral);
+      color: #FFD6D6;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      backdrop-filter: blur(4px);
+    }
+    .spout-tag.sealed {
+      background: rgba(52, 211, 153, 0.20);
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+
+    /* 3 Key Live Metric Tiles */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 680px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+
+    .m-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+    .m-tile.coral { border-color: rgba(255, 92, 92, 0.35); }
+    .m-tile.mint { border-color: rgba(52, 211, 153, 0.35); }
+    .m-tile.purple {
+      background: linear-gradient(135deg, rgba(155, 116, 255, 0.18), rgba(124, 77, 255, 0.08));
+      border-color: rgba(155, 116, 255, 0.55);
+    }
+
+    .m-lbl {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .m-big {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 4px;
+      line-height: 1.15;
+    }
+
+    .m-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    .lift-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .lift-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--purple), var(--mint));
+      transition: width 0.25s ease;
+    }
+
+    /* Leak Cards Action Bar & List */
+    .leaks-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 16px 0 10px;
+    }
+
+    .btn-primary {
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--purple);
+      color: #0B0B0E;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .btn-ghost {
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .leak-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 860px) {
+      .leak-cards { grid-template-columns: 1fr 1fr; }
+    }
+
+    .leak-card {
+      background: var(--surface);
+      border: 1.5px solid rgba(255, 92, 92, 0.35);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .leak-card:active { transform: scale(0.985); }
+    .leak-card.sealed {
+      border-color: var(--mint);
+      background: linear-gradient(180deg, rgba(52, 211, 153, 0.08), var(--surface));
+    }
+
+    .lc-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .lc-num-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lc-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--coral-dim);
+      color: var(--coral);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .leak-card.sealed .lc-num {
+      background: var(--mint-dim);
+      color: var(--mint);
+    }
+
+    .lc-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .tap-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1.5px solid var(--coral);
+      color: var(--coral);
+      background: var(--coral-dim);
+      flex-shrink: 0;
+    }
+    .leak-card.sealed .tap-pill {
+      border-color: var(--mint);
+      background: var(--mint);
+      color: #0B0B0E;
+    }
+
+    .lc-line {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #D4D4E2;
+      margin: 5px 0;
+    }
+    .lc-line strong {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .lc-meta {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .lc-source {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.35;
+    }
+
+    .sources-box {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .sources-box strong { color: var(--ink); }
+
+    /* =========================================================
+       TAB 2 · INVESTMENT & VALUE CALCULATOR
+       ========================================================= */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 720px) {
+      .stage-grid { grid-template-columns: 1fr; }
+    }
+
+    .stage-card {
+      position: relative;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      transition: all 0.15s ease;
+    }
+    .stage-card.selected {
+      background: linear-gradient(180deg, rgba(155, 116, 255, 0.14), var(--surface));
+      border-color: var(--purple);
+      box-shadow: 0 6px 22px rgba(155, 116, 255, 0.18);
+    }
+
+    .pop-badge {
+      position: absolute;
+      top: -10px;
+      right: 12px;
+      background: var(--purple);
+      color: #0B0B0E;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+    }
+
+    .stage-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .stage-pct {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .stage-min {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--purple-light);
+    }
+    .stage-name {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 4px 0;
+    }
+    .stage-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .amber-note {
+      display: none;
+      margin-bottom: 14px;
+      background: var(--amber-dim);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #FDE68A;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .calc-grid { grid-template-columns: 1fr; }
+    }
+
+    .alloc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .band-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .stacked-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg);
+      margin-bottom: 14px;
+    }
+    .stacked-seg { transition: width 0.25s ease; }
+
+    .area-row {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .area-row:last-of-type { border-bottom: none; }
+
+    .area-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .area-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    .area-name { font-size: 14px; font-weight: 800; color: var(--ink); }
+    .area-sub { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .area-right { text-align: right; flex-shrink: 0; }
+    .area-amt { font-family: var(--font-mono); font-size: 14.5px; font-weight: 800; color: var(--ink); }
+    .area-rate { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .carry-pill {
+      display: inline-block;
+      margin-top: 7px;
+      margin-left: 18px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--mint-dim);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--mint);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* $100k vs $500k Quick Compare Card */
+    .compare-box {
+      margin-top: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+    .compare-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .compare-body {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .compare-body.open { display: block; }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .compare-table th, .compare-table td {
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .compare-table th {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .compare-table td.num {
+      font-family: var(--font-mono);
+      text-align: right;
+      font-weight: 700;
+    }
+
+    /* Signature Electric Purple Benchmark Card */
+    .purple-card {
+      background: var(--purple);
+      color: #0B0B0E;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .pc-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .pc-price {
+      font-family: var(--font-mono);
+      font-size: clamp(28px, 5vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 8px 0 2px;
+      line-height: 1.05;
+    }
+    .pc-rate {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+    .pc-div {
+      height: 1px;
+      background: rgba(11, 11, 14, 0.22);
+      margin: 14px 0;
+    }
+    .pc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin: 6px 0;
+    }
+    .pc-note {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      opacity: 0.9;
+      margin: 0;
+    }
+    .pc-btn {
+      margin-top: 16px;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #0B0B0E;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    /* =========================================================
+       SHARED BOOTH LEAD MODAL (OFFLINE-SAFE)
+       ========================================================= */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 5, 8, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 620px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-head {
+      background: var(--purple);
+      color: #0B0B0E;
+      padding: 14px 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(11, 11, 14, 0.15);
+      color: #0B0B0E;
+      font-size: 22px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-snap {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--purple-light);
+      line-height: 1.45;
+    }
+
+    .modal-body {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 18px;
+    }
+    @media (max-width: 620px) {
+      .modal-body { grid-template-columns: 1fr; }
+    }
+
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--purple); }
+
+    .qr-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .leads-list {
+      display: none;
+      margin-top: 8px;
+      max-height: 130px;
+      overflow-y: auto;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .leads-list.open { display: flex; }
+    .lead-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .lead-row strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       PINNED SHRINKING MINI-TANK BAR (SCROLL-ACTIVATED)
+       ========================================================= -->
+  <div id="pinned-bar" class="pinned-bar" aria-live="polite">
+    <div class="pinned-inner">
+      <div class="mini-tank-wrap">
+        <canvas id="canvas-mini-tank"></canvas>
+      </div>
+      <div class="pinned-stats">
+        <div class="pinned-row-top">
+          <span id="pin-leak" class="mono" style="font-size:14px; font-weight:800; color:var(--coral);">$13,500/mo</span>
+          <span id="pin-min" class="mono dollar-only" style="font-size:11px; color:var(--coral);">-$0.31/min</span>
+        </div>
+        <div class="pinned-row-top">
+          <span id="pin-lift" class="pinned-lift">+0% lift</span>
+          <span id="pin-count" class="mono" style="font-size:11px; color:var(--muted);">0/4 sealed</span>
+        </div>
+      </div>
+      <button id="pin-action-btn" class="pinned-btn" onclick="toggleAllLeaksPinned()">Seal All</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STICKY HEADER (2 TABS ONLY + 5-INDUSTRY BAR)
+       ========================================================= -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="wordmark">Jellocat<span>.</span></div>
+      <div class="nav-tabs" role="tablist">
+        <button id="tab-1" class="tab-btn active" onclick="switchTab(1)" role="tab">01 &middot; Leaks</button>
+        <button id="tab-2" class="tab-btn" onclick="switchTab(2)" role="tab">02 &middot; Calculator</button>
+      </div>
+      <button class="btn-lead" onclick="openModal()">
+        <span>Save Lead</span>
+        <span id="top-lead-count" class="badge">0</span>
+      </button>
+    </div>
+
+    <div class="ind-strip">
+      <div class="ind-inner" role="group" aria-label="Select Industry">
+        <button id="ind-any" class="ind-pill active" onclick="setIndustry('any')">Any Business</button>
+        <button id="ind-realestate" class="ind-pill" onclick="setIndustry('realestate')">Real Estate</button>
+        <button id="ind-advisors" class="ind-pill" onclick="setIndustry('advisors')">Financial Advisors</button>
+        <button id="ind-local" class="ind-pill" onclick="setIndustry('local')">Local &amp; Service</button>
+        <button id="ind-b2b" class="ind-pill" onclick="setIndustry('b2b')">B2B &amp; Advisory</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- =========================================================
+         SHARED MONTHLY REVENUE QUICK-TAP CONTROL (SYNCED)
+         ========================================================= -->
+    <section id="shared-rev-card" class="rev-card">
+      <div class="rev-top">
+        <span class="rev-label">Monthly Revenue</span>
+        <div id="rev-display-wrap">
+          <button class="rev-readout-btn" onclick="startRevEdit()" title="Tap to type exact monthly revenue">
+            <span id="rev-readout" class="rev-num">$50,000 <span>/mo</span></span>
+            <span class="tap-edit-pill">Tap to type</span>
+          </button>
+        </div>
+        <div id="rev-edit-wrap" style="display:none; align-items:center; gap:6px;">
+          <input id="rev-input" type="number" class="rev-inline-input" min="5000" max="2000000" step="1000" value="50000" />
+          <button class="btn-primary" style="min-height:36px; padding:6px 12px;" onclick="commitRevEdit()">Done</button>
+        </div>
+      </div>
+
+      <div class="preset-row">
+        <button class="preset-btn" data-rev="15000" onclick="setRevenue(15000)">$15k</button>
+        <button class="preset-btn" data-rev="30000" onclick="setRevenue(30000)">$30k</button>
+        <button class="preset-btn active" data-rev="50000" onclick="setRevenue(50000)">$50k</button>
+        <button class="preset-btn" data-rev="100000" onclick="setRevenue(100000)">$100k</button>
+        <button class="preset-btn" data-rev="250000" onclick="setRevenue(250000)">$250k</button>
+        <button class="preset-btn" data-rev="500000" onclick="setRevenue(500000)">$500k</button>
+      </div>
+
+      <input id="rev-slider" type="range" class="jc-slider" min="0" max="100" step="0.5" value="33.3" aria-label="Monthly Revenue Slider" />
+    </section>
+
+    <!-- =========================================================
+         TAB 1 (DEFAULT): 01 · LEAKY PIPELINE
+         ========================================================= -->
+    <section id="view-1" class="demo-view active">
+      <div id="full-tank-card" class="tank-card">
+        <div class="tank-header">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="t1-ind-label" style="font-size:15px; font-weight:800;">Any Business</span>
+            <button class="src-badge" onclick="toggleSourceDrawer()">&#9432; Industry Source</button>
+          </div>
+          <button id="btn-hide-dollar" class="chip-toggle" onclick="toggleVisualOnly()">Hide $</button>
+        </div>
+
+        <div id="src-drawer" class="src-drawer"></div>
+
+        <!-- Live Animated Water Tank + Tappable Spout Tags -->
+        <div class="tank-stage">
+          <canvas id="canvas-main-tank"></canvas>
+          <div id="spout-tags" class="spout-tags"></div>
+        </div>
+
+        <!-- 3 Key Live Metric Tiles -->
+        <div class="metrics-grid">
+          <div class="m-tile coral">
+            <div class="m-lbl">Leaking Now</div>
+            <div id="m-leaking-big" class="m-big" style="color:var(--coral);">$13,500/mo</div>
+            <div id="m-leaking-sub" class="m-sub mono">-$0.31/min &middot; $162,000/yr</div>
+          </div>
+
+          <div class="m-tile mint">
+            <div class="m-lbl">Recovered with Jellocat</div>
+            <div id="m-rec-big" class="m-big" style="color:var(--mint);">$0/mo</div>
+            <div id="m-rec-sub" class="m-sub">Tap leaks below to seal</div>
+          </div>
+
+          <div class="m-tile purple">
+            <div class="m-lbl">% Increase with Jellocat</div>
+            <div id="m-lift-big" class="m-big" style="color:var(--purple-light);">+0%</div>
+            <div id="m-lift-sub" class="m-sub">With all 4 sealed: +27% boost</div>
+            <div class="lift-bar"><div id="m-lift-fill" class="lift-fill" style="width:0%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leak Cards Toolbar -->
+      <div class="leaks-toolbar">
+        <div style="font-size:13px; font-weight:800; color:var(--muted);">TAP ANY LEAK TO SEAL IT</div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-primary" onclick="setAllLeaks(true)">Seal All Leaks</button>
+          <button class="btn-ghost" onclick="setAllLeaks(false)">Reset All</button>
+        </div>
+      </div>
+
+      <!-- 4 Tappable Leak Cards -->
+      <div id="leak-cards" class="leak-cards"></div>
+
+      <!-- Bottom Industry Sources Box -->
+      <div id="bottom-sources" class="sources-box"></div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: 02 · INVESTMENT & VALUE CALCULATOR
+         ========================================================= -->
+    <section id="view-2" class="demo-view">
+      <!-- 3 Jellocat Stage Cards -->
+      <div class="stage-grid">
+        <button id="stage-launch" class="stage-card" onclick="setStage('launch')">
+          <div class="stage-top">
+            <span class="stage-pct">5%</span>
+            <span class="stage-min">$500/mo min</span>
+          </div>
+          <div class="stage-name">Launch</div>
+          <div class="stage-desc">Fix the basics: client list, follow-up texts &amp; reviews.</div>
+        </button>
+
+        <button id="stage-growth" class="stage-card selected" onclick="setStage('growth')">
+          <span class="pop-badge">MOST POPULAR</span>
+          <div class="stage-top">
+            <span class="stage-pct">10%</span>
+            <span class="stage-min">$1,000/mo min</span>
+          </div>
+          <div class="stage-name">Growth</div>
+          <div class="stage-desc">Full retention + referral engine + monthly content &amp; ads.</div>
+        </button>
+
+        <button id="stage-partner" class="stage-card" onclick="setStage('partner')">
+          <div class="stage-top">
+            <span class="stage-pct">15%</span>
+            <span class="stage-min">$2,500/mo min</span>
+          </div>
+          <div class="stage-name">Full Partner</div>
+          <div class="stage-desc">Multi-channel growth, local SEO, retargeting &amp; ongoing scale.</div>
+        </button>
+      </div>
+
+      <div id="c2-amber" class="amber-note"></div>
+
+      <div class="calc-grid">
+        <!-- Left: 4 Industry-Standard Areas + $100k vs $500k Compare -->
+        <div class="alloc-card">
+          <div class="band-banner">
+            <span id="c2-band-label" style="font-weight:800; color:var(--purple-light);">Growth Band ($50k–$199k/mo)</span>
+            <span class="mono" style="font-size:11px; color:var(--muted);">SBA 7–12% &middot; Gartner 7.8% avg</span>
+          </div>
+
+          <div class="stacked-bar">
+            <div id="seg-0" class="stacked-seg" style="background:#7C4DFF; width:30%;"></div>
+            <div id="seg-1" class="stacked-seg" style="background:#9B74FF; width:30%;"></div>
+            <div id="seg-2" class="stacked-seg" style="background:#C4ADFF; width:20%;"></div>
+            <div id="seg-3" class="stacked-seg" style="background:#34D399; width:20%;"></div>
+          </div>
+
+          <div id="c2-areas"></div>
+
+          <div style="margin-top:10px; font-size:11.5px; color:var(--muted); line-height:1.4;">
+            *Value carried forward is a conservative modeled estimate based on industry retention &amp; referral benchmarks.
+          </div>
+
+          <!-- $100k vs $500k Quick Compare -->
+          <div class="compare-box">
+            <div class="compare-head" onclick="toggleCompare()">
+              <span style="font-size:13px; font-weight:800; color:var(--ink);">&#9878; Quick Compare: $100k/mo vs $500k/mo</span>
+              <span id="compare-arrow" class="mono" style="font-size:11px; color:var(--purple-light);">TAP TO VIEW &#9662;</span>
+            </div>
+            <div id="compare-body" class="compare-body">
+              <div style="font-size:12px; color:var(--muted); margin-bottom:8px; line-height:1.4;">
+                At <strong>$100k/mo</strong>, the core system &amp; follow-up take a bigger share. By <strong>$500k/mo</strong>, the system scales efficiently so more budget flows into content &amp; paid reach.
+              </div>
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>Area</th>
+                    <th style="text-align:right;">$100k/mo</th>
+                    <th style="text-align:right;">$500k/mo</th>
+                  </tr>
+                </thead>
+                <tbody id="compare-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Signature Electric Purple Benchmark Card -->
+        <div class="purple-card">
+          <div id="pc-kicker" class="pc-kicker">JELLOCAT BENCHMARK &middot; ANY BUSINESS</div>
+          <div id="pc-price" class="pc-price">$5,000<span style="font-size:16px; font-weight:700;">/mo</span></div>
+          <div id="pc-rate" class="pc-rate">$0.11/min &middot; $167/day</div>
+
+          <div class="pc-div"></div>
+
+          <div class="pc-row">
+            <span>Monthly Revenue</span>
+            <span id="pc-rev" class="mono">$50,000/mo</span>
+          </div>
+          <div class="pc-row">
+            <span>Selected Stage</span>
+            <span id="pc-stage" class="mono">Growth (10%)</span>
+          </div>
+          <div class="pc-row">
+            <span>Potential Lift (All 4 Sealed)</span>
+            <span id="pc-lift" class="mono">+27%</span>
+          </div>
+
+          <div class="pc-div"></div>
+
+          <p class="pc-note">Setup &amp; build are scoped together on your kickoff call.</p>
+          <p class="pc-note" style="margin-top:8px; font-size:11.5px; opacity:0.8;">
+            Benchmarks: SBA SMB 7–12% &amp; Gartner 2026 CMO Spend 7.8% avg.
+          </p>
+
+          <button class="pc-btn" onclick="openModal()">Book Kickoff Call / Save Lead &rarr;</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SHARED BOOTH LEAD MODAL (OFFLINE-SAFE)
+       ========================================================= -->
+  <div id="booth-modal" class="modal-bg" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="mono" style="font-size:10px; font-weight:800; letter-spacing:0.1em;">JELLOCAT. BOOTH CAPTURE</div>
+          <div style="font-size:17px; font-weight:800; margin-top:2px;">Save lead or scan jellocat.com</div>
+        </div>
+        <button class="modal-x" onclick="closeModal()" aria-label="Close">&times;</button>
+      </div>
+
+      <div id="modal-snap" class="modal-snap"></div>
+
+      <div class="modal-body">
+        <div>
+          <form id="lead-form" onsubmit="submitLead(event)">
+            <div class="field">
+              <label for="lf-name">Name</label>
+              <input id="lf-name" type="text" required placeholder="Alex Morgan" />
+            </div>
+            <div class="field">
+              <label for="lf-role">Business / Role</label>
+              <input id="lf-role" type="text" placeholder="Real Estate Agent / Owner" />
+            </div>
+            <div class="field">
+              <label for="lf-contact">Email or Phone</label>
+              <input id="lf-contact" type="text" required placeholder="alex@company.com or (555) 123-4567" />
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%; min-height:44px; font-size:14px;">Save Lead Offline &rarr;</button>
+          </form>
+
+          <div id="lead-thanks" style="display:none; text-align:center; padding:16px 6px;">
+            <div style="width:42px; height:42px; border-radius:50%; background:var(--mint-dim); color:var(--mint); display:inline-flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; margin-bottom:8px;">&#10003;</div>
+            <div style="font-size:16px; font-weight:800;">Lead Saved!</div>
+            <p style="font-size:12.5px; color:var(--muted); margin:6px 0 12px;">Stored safely on this device.</p>
+            <button class="btn-primary" onclick="resetLeadForm()">Add Another Lead</button>
+          </div>
+
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="btn-toggle-leads" class="mono" style="font-size:11.5px; color:var(--purple-light); font-weight:700;" onclick="toggleLeadsList()">Saved Leads (0) &#9662;</button>
+              <div style="display:flex; gap:6px;">
+                <button type="button" id="btn-copy-csv" class="btn-ghost" style="min-height:30px; padding:4px 10px; font-size:11px;" onclick="copyLeadsCSV()">Copy CSV</button>
+                <button type="button" class="btn-ghost" style="min-height:30px; padding:4px 10px; font-size:11px; color:var(--coral);" onclick="clearLeads()">Clear</button>
+              </div>
+            </div>
+            <div id="leads-list" class="leads-list"></div>
+          </div>
+        </div>
+
+        <div class="qr-card">
+          <div style="background:#FFFFFF; padding:10px; border-radius:12px; display:inline-block;">
+            <svg width="124" height="124" viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="jellocat.com QR code">
+              <rect width="29" height="29" fill="#FFFFFF"/>
+              <path d="M1,1h7v7h-7z M2,2v5h5v-5z M3,3h3v3h-3z" fill="#0B0B0E"/>
+              <path d="M21,1h7v7h-7z M22,2v5h5v-5z M23,3h3v3h-3z" fill="#0B0B0E"/>
+              <path d="M1,21h7v7h-7z M2,22v5h5v-5z M3,23h3v3h-3z" fill="#0B0B0E"/>
+              <path d="M10,1h2v2h-2z M14,1h1v3h-1z M17,2h2v2h-2z M10,5h3v1h-3z M15,5h2v2h-2z M18,6h1v3h-1z M1,10h2v2h-2z M5,10h3v1h-3z M10,10h2v2h-2z M14,9h2v3h-2z M19,10h3v2h-3z M24,10h3v1h-3z M2,14h2v3h-2z M6,13h2v2h-2z M10,14h1v2h-1z M13,13h3v3h-3z M18,14h2v2h-2z M22,13h2v3h-2z M26,14h2v2h-2z M1,18h3v1h-3z M6,17h2v2h-2z M10,18h3v2h-3z M15,18h2v1h-2z M19,18h2v3h-2z M24,18h3v2h-3z M10,22h2v2h-2z M14,21h3v2h-3z M19,23h2v2h-2z M23,22h2v2h-2z M26,23h2v3h-2z M10,26h3v2h-3z M15,25h2v3h-2z M20,26h4v2h-4z" fill="#0B0B0E"/>
+              <rect x="12.5" y="12.5" width="4" height="4" rx="0.8" fill="#9B74FF"/>
+            </svg>
+          </div>
+          <div style="font-size:14px; font-weight:800; margin-top:10px; color:var(--ink);">jellocat.com</div>
+          <div class="mono" style="font-size:10.5px; color:var(--muted); margin-top:6px; line-height:1.5;">
+            Henry Nguyen<br/>henry@jellocat.com
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       100% SELF-CONTAINED VANILLA JS ENGINE
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================
+      // SAFE STORAGE
+      // =======================================================
+      let memLeads = [];
+      function loadLeads() {
+        try {
+          const raw = window.localStorage.getItem('jellocat_booth_leads_v3');
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (Array.isArray(p)) memLeads = p;
+          }
+        } catch (e) {}
+        return memLeads;
+      }
+      function saveLeads(arr) {
+        memLeads = arr;
+        try {
+          window.localStorage.setItem('jellocat_booth_leads_v3', JSON.stringify(arr));
+        } catch (e) {}
+      }
+
+      // =======================================================
+      // FACT-CHECKED, PLAIN-ENGLISH INDUSTRY PROFILES
+      // =======================================================
+      const INDUSTRIES = {
+        any: {
+          name: 'Any Business',
+          sourceSummary: 'Sources: CustomerGauge 2026, Bain & Co./HBR, BrightLocal 2026',
+          areaBias: [0, 0, 0, 0],
+          leaks: [
+            {
+              title: 'Missing Friend Referrals',
+              pct: 9,
+              happens: 'Happy buyers want to tell friends, but forget your name when no one reminds them.',
+              fix: 'Friendly check-ins that make introducing a friend take 10 seconds.',
+              source: 'HBR: 68%–81% say they\'d refer, yet only ~30% ever do without a nudge.'
+            },
+            {
+              title: 'Past Buyers Forget You',
+              pct: 8,
+              happens: 'They bought once, never heard from you again, and bought from someone else next time.',
+              fix: 'Automatic thank-yous and simple check-ins that bring buyers back.',
+              source: 'CustomerGauge 2026: Average business loses ~25%–27% of customers each year.'
+            },
+            {
+              title: 'Slow Buyers Go Elsewhere',
+              pct: 6,
+              happens: 'People who need 6–18 months to decide forget you and buy from whoever texted last.',
+              fix: 'Light, helpful updates every few weeks so you\'re first in line when they\'re ready.',
+              source: 'Bain & Co. / HBR: Keeping a warm lead costs 5x–25x less than finding a new one.'
+            },
+            {
+              title: 'No Fresh Reviews',
+              pct: 4,
+              happens: 'Great work fades fast when you don\'t ask for a quick review right after.',
+              fix: 'One-tap review texts sent automatically after every happy job.',
+              source: 'BrightLocal 2026: 74% of shoppers only trust reviews from the last 3 months.'
+            }
+          ]
+        },
+        realestate: {
+          name: 'Real Estate',
+          sourceSummary: 'Sources: NAR 2025/2026 Profile of Home Buyers & Sellers, NAR 2026 Member & Tech Profiles',
+          areaBias: [-2, 3, -2, 1],
+          leaks: [
+            {
+              title: 'Missed Friend Referrals',
+              pct: 11,
+              happens: 'Happy buyers want to tell friends about you, but forget your name when a friend asks.',
+              fix: 'Easy seasonal check-ins so your name pops up first at every dinner table.',
+              source: 'NAR 2026: 88%–91% would recommend their agent, and 4 in 10 buyers pick a referred agent.'
+            },
+            {
+              title: 'Forgotten After Closing',
+              pct: 9,
+              happens: 'After you hand over the keys, years pass in silence—and they hire someone else next move.',
+              fix: 'Home-anniversary notes and local market updates run automatically for you.',
+              source: 'NAR 2025/2026: Only 18%–24% of repeat buyers rehire their past agent (11–12 yr hold).'
+            },
+            {
+              title: '6–18 Month Buyers Pick Someone Else',
+              pct: 6,
+              happens: 'People who aren\'t ready to move today forget you and buy with whoever stayed in touch.',
+              fix: 'Simple monthly check-ins keep slow buyers warm until moving day.',
+              source: 'NAR 2026: 77% of repeat buyers only talk to ONE agent before choosing.'
+            },
+            {
+              title: 'Past Clients Lost in Old Texts',
+              pct: 4,
+              happens: 'Past buyers and sellers sit scattered in your phone with no reminder to say hello.',
+              fix: 'One organized client list that nudges you and texts clients on schedule.',
+              source: 'NAR 2026 Tech Report: 54% of Realtors still don\'t use a CRM for past clients.'
+            }
+          ]
+        },
+        advisors: {
+          name: 'Financial Advisors',
+          sourceSummary: 'Sources: Cerulli Associates 2025, Charles Schwab 2025 RIA Study, Advisor Impact',
+          areaBias: [0, 3, 2, -5],
+          leaks: [
+            {
+              title: 'Unasked Family & Friend Referrals',
+              pct: 10,
+              happens: 'Clients love working with you, but never think to say "you should help my sister too."',
+              fix: 'Warm, non-salesy touchpoints that gently remind clients you help their family too.',
+              source: 'Cerulli Q2 2025: 69% of new clients come from referrals; 63% never referred because nobody showed them how.'
+            },
+            {
+              title: 'Losing the Kids & Spouse',
+              pct: 8,
+              happens: 'You only talk to one parent, so the family moves the money when life changes.',
+              fix: 'Simple family check-in invites that build trust with spouses and adult kids early.',
+              source: 'Cerulli Associates: Over 70% of heirs leave their parents\' advisor because they never met them.'
+            },
+            {
+              title: 'Only Calling Once a Year',
+              pct: 5,
+              happens: 'Clients forget everything else you handle and park bonuses or rollovers elsewhere.',
+              fix: 'Short, plain-English money notes year-round so you\'re their first call.',
+              source: 'Schwab 2025 RIA Study: 97% stay on paper, but quiet gaps cost extra household assets.'
+            },
+            {
+              title: 'Warm Prospects Go Cold',
+              pct: 4,
+              happens: 'People who aren\'t ready to move accounts today forget you 6–18 months later.',
+              fix: 'Automated quarterly check-ins until their next job change, sale, or retirement.',
+              source: 'Schwab 2025: 67% of new assets come from trusted relationships nurtured over time.'
+            }
+          ]
+        },
+        local: {
+          name: 'Local & Service',
+          sourceSummary: 'Sources: Jobber 2026 Owner Survey, BrightLocal 2026, CallRail 2025 Benchmark',
+          areaBias: [-2, 2, -3, 3],
+          leaks: [
+            {
+              title: 'One-Time Customers Don\'t Rebook',
+              pct: 10,
+              happens: 'They loved your work, forgot when to book again, and Googled someone else.',
+              fix: 'Automatic reminder texts right when they need your service again.',
+              source: 'Jobber 2026: 59% of owners say repeat customers are their #1 source of jobs.'
+            },
+            {
+              title: 'Missed Calls While You\'re Working',
+              pct: 7,
+              happens: 'You\'re busy on a job, miss their call, and they book the next business on Google.',
+              fix: 'Instant "Sorry we missed you, how can we help?" text sent in seconds.',
+              source: 'CallRail 2025: Home & local service teams miss 14% of incoming calls.'
+            },
+            {
+              title: 'Happy Jobs Without a Review',
+              pct: 6,
+              happens: 'You do great work, nobody leaves a Google review, and new customers skip you.',
+              fix: 'An automatic text after each visit asking for a quick 5-star review.',
+              source: 'BrightLocal 2026: 74% only trust reviews from the last 3 months; 47% skip under 20 reviews.'
+            },
+            {
+              title: 'Neighbors Can\'t Remember Your Name',
+              pct: 5,
+              happens: 'A neighbor asks who they used, and your past customer draws a blank.',
+              fix: 'Seasonal tips & check-ins so your name is always easy to text to a friend.',
+              source: 'Jobber 2026: 59% of owners cite word-of-mouth referrals as a top lead driver.'
+            }
+          ]
+        },
+        b2b: {
+          name: 'B2B & Advisory',
+          sourceSummary: 'Sources: RSW/US 2025, Hinge Research Institute, CustomerGauge 2026, Forrester 2026',
+          areaBias: [1, 2, 2, -5],
+          leaks: [
+            {
+              title: 'Happy Clients Never Asked to Refer',
+              pct: 10,
+              happens: 'Clients would happily introduce you to another owner, but nobody ever asks.',
+              fix: 'Simple check-in moments after big wins that make introductions effortless.',
+              source: 'RSW/US 2025: 73% say referrals drive top business; Hinge: 72% weren\'t asked.'
+            },
+            {
+              title: 'Past Projects Go Quiet',
+              pct: 8,
+              happens: 'The job wraps up, you stop checking in, and they hire another firm next year.',
+              fix: 'Quarterly value updates keep you top of mind before their next budget cycle.',
+              source: 'CustomerGauge 2026: Professional services lose ~27% of clients each year on average.'
+            },
+            {
+              title: '\'Next Quarter\' Deals Drift Away',
+              pct: 6,
+              happens: 'Warm leads who need 6–18 months forget you and sign with whoever stayed visible.',
+              fix: 'Light, helpful insights sent on autopilot until timing lines up.',
+              source: 'Forrester 2026: Complex B2B buying teams take months; silence kills warm deals.'
+            },
+            {
+              title: 'Lost When Your Contact Changes Jobs',
+              pct: 4,
+              happens: 'Your main contact moves to a new company and you lose both accounts.',
+              fix: 'Keep relationships warm across the team and congratulate job movers automatically.',
+              source: 'Hinge Research: 81.5% of firms receive referrals from people who know their reputation.'
+            }
+          ]
+        }
+      };
+
+      const STAGES = {
+        launch: { name: 'Launch', pct: 0.05, min: 500 },
+        growth: { name: 'Growth', pct: 0.10, min: 1000 },
+        partner: { name: 'Full Partner', pct: 0.15, min: 2500 }
+      };
+
+      const AREA_META = [
+        { name: 'Customer System & Strategy', sub: 'CRM, organized contact list & monthly planning', color: '#7C4DFF', carryMult: 0.24 },
+        { name: 'Follow-Up, Reviews & Referrals', sub: 'Automated texts, check-ins, review & referral nudges', color: '#9B74FF', carryMult: 0.42 },
+        { name: 'Stay-Top-of-Mind Content', sub: 'Short videos, helpful updates, social & email', color: '#C4ADFF', carryMult: 0.20 },
+        { name: 'Paid Reach & Retargeting Ads', sub: 'Staying in front of past clients & bringing in new leads', color: '#34D399', carryMult: 0.14 }
+      ];
+
+      // =======================================================
+      // GLOBAL STATE
+      // =======================================================
+      const state = {
+        tab: 1,
+        ind: 'any',
+        monthlyRev: 50000,
+        visualOnly: false,
+        sealed: [false, false, false, false],
+        stage: 'growth',
+        tankPinned: false
+      };
+
+      function $(id) { return document.getElementById(id); }
+      function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      function roundTo50(n) { return Math.round(n / 50) * 50; }
+
+      // Non-linear slider mapping ($10k -> $500k)
+      const SLIDER_STOPS = [
+        [0, 10000], [16.6, 25000], [33.3, 50000],
+        [55, 100000], [77.5, 250000], [100, 500000]
+      ];
+      function sliderToRev(v) {
+        for (let i = 0; i < SLIDER_STOPS.length - 1; i++) {
+          const x0 = SLIDER_STOPS[i][0], y0 = SLIDER_STOPS[i][1];
+          const x1 = SLIDER_STOPS[i + 1][0], y1 = SLIDER_STOPS[i + 1][1];
+          if (v <= x1) {
+            const t = (v - x0) / (x1 - x0);
+            return Math.round((y0 + t * (y1 - y0)) / 1000) * 1000;
+          }
+        }
+        return 500000;
+      }
+      function revToSlider(r) {
+        if (r <= 10000) return 0;
+        if (r >= 500000) return 100;
+        for (let i = 0; i < SLIDER_STOPS.length - 1; i++) {
+          const x0 = SLIDER_STOPS[i][0], y0 = SLIDER_STOPS[i][1];
+          const x1 = SLIDER_STOPS[i + 1][0], y1 = SLIDER_STOPS[i + 1][1];
+          if (r <= y1) {
+            const t = (r - y0) / (y1 - y0);
+            return x0 + t * (x1 - x0);
+          }
+        }
+        return 100;
+      }
+
+      // =======================================================
+      // NAVIGATION & GLOBAL CONTROLS
+      // =======================================================
+      window.switchTab = function (n) {
+        state.tab = n;
+        $('view-1').classList.toggle('active', n === 1);
+        $('view-2').classList.toggle('active', n === 2);
+        $('tab-1').classList.toggle('active', n === 1);
+        $('tab-2').classList.toggle('active', n === 2);
+        updatePinnedBarVisibility();
+        if (n === 1) {
+          requestAnimationFrame(function () {
+            safeSizeCanvas('canvas-main-tank', 320, 236);
+            safeSizeCanvas('canvas-mini-tank', 76, 58);
+          });
+        }
+      };
+
+      window.setIndustry = function (key) {
+        if (!INDUSTRIES[key]) return;
+        state.ind = key;
+        ['any', 'realestate', 'advisors', 'local', 'b2b'].forEach(function (k) {
+          const el = $('ind-' + k);
+          if (el) el.classList.toggle('active', k === key);
+        });
+        renderLeaksUI();
+        renderCalculatorUI();
+      };
+
+      window.setRevenue = function (val) {
+        state.monthlyRev = Math.max(5000, Math.min(2000000, Math.round(Number(val) || 50000)));
+        updateRevControls();
+        renderLeaksUI();
+        renderCalculatorUI();
+      };
+
+      function updateRevControls() {
+        const revText = state.monthlyRev >= 500000 && state.monthlyRev === 500000 ? '$500,000' : fmt(state.monthlyRev);
+        if ($('rev-readout')) $('rev-readout').innerHTML = revText + ' <span>/mo</span>';
+        if ($('rev-slider')) $('rev-slider').value = revToSlider(state.monthlyRev);
+        document.querySelectorAll('.preset-btn').forEach(function (btn) {
+          btn.classList.toggle('active', Number(btn.getAttribute('data-rev')) === state.monthlyRev);
+        });
+      }
+
+      window.startRevEdit = function () {
+        $('rev-display-wrap').style.display = 'none';
+        $('rev-edit-wrap').style.display = 'flex';
+        const inp = $('rev-input');
+        inp.value = state.monthlyRev;
+        inp.focus();
+        inp.select();
+      };
+
+      window.commitRevEdit = function () {
+        const val = Number($('rev-input').value);
+        $('rev-edit-wrap').style.display = 'none';
+        $('rev-display-wrap').style.display = 'block';
+        if (val >= 5000) window.setRevenue(val);
+      };
+
+      window.toggleVisualOnly = function () {
+        state.visualOnly = !state.visualOnly;
+        document.body.classList.toggle('visual-only', state.visualOnly);
+        const btn = $('btn-hide-dollar');
+        if (btn) {
+          btn.classList.toggle('active', state.visualOnly);
+          btn.textContent = state.visualOnly ? 'Show $' : 'Hide $';
+        }
+        renderLeaksUI();
+      };
+
+      window.toggleSourceDrawer = function () {
+        $('src-drawer').classList.toggle('open');
+      };
+
+      // =======================================================
+      // TAB 1 · LEAKY PIPELINE LOGIC & ANIMATED TANKS
+      // =======================================================
+      const tankSim = {
+        level: 0.36,
+        target: 0.36,
+        wave: 0,
+        droplets: [],
+        miniDroplets: [],
+        inflow: [0, 0.2, 0.4, 0.6, 0.8]
+      };
+
+      window.toggleLeak = function (i) {
+        state.sealed[i] = !state.sealed[i];
+        renderLeaksUI();
+      };
+
+      window.setAllLeaks = function (val) {
+        state.sealed = [val, val, val, val];
+        renderLeaksUI();
+      };
+
+      window.toggleAllLeaksPinned = function () {
+        const allSealed = state.sealed.every(Boolean);
+        window.setAllLeaks(!allSealed);
+      };
+
+      function getLeakMetrics() {
+        const ind = INDUSTRIES[state.ind];
+        let totalPct = 0, openPct = 0, sealedPct = 0, sealedCount = 0;
+        ind.leaks.forEach(function (l, i) {
+          totalPct += l.pct;
+          if (state.sealed[i]) { sealedPct += l.pct; sealedCount++; }
+          else { openPct += l.pct; }
+        });
+        const openMo = state.monthlyRev * (openPct / 100);
+        const recMo = state.monthlyRev * (sealedPct / 100);
+        return { totalPct, openPct, sealedPct, sealedCount, openMo, recMo };
+      }
+
+      function renderLeaksUI() {
+        const ind = INDUSTRIES[state.ind];
+        const m = getLeakMetrics();
+        tankSim.target = 0.34 + (m.sealedCount / 4) * 0.56;
+
+        $('t1-ind-label').textContent = ind.name;
+        $('src-drawer').textContent = ind.sourceSummary + '. Modeled estimates based on published industry benchmarks.';
+
+        // 3 Metric Tiles
+        if (state.visualOnly) {
+          $('m-leaking-big').textContent = m.openPct + '% leaking';
+          $('m-leaking-sub').textContent = (4 - m.sealedCount) + ' of 4 leaks open';
+          $('m-rec-big').textContent = m.sealedPct + '% saved';
+          $('m-rec-sub').textContent = m.sealedCount === 0 ? 'Tap leaks below to seal' : m.sealedCount + ' of 4 leaks sealed';
+        } else {
+          $('m-leaking-big').textContent = fmt(m.openMo) + '/mo';
+          $('m-leaking-sub').textContent = (m.openMo > 0 ? '-$' + (m.openMo / 43800).toFixed(2) + '/min' : '$0.00/min') + ' · ' + fmt(m.openMo * 12) + '/yr';
+          $('m-rec-big').textContent = fmt(m.recMo) + '/mo';
+          $('m-rec-sub').textContent = m.sealedCount === 0 ? 'Tap leaks below to seal' : '+' + fmt(m.recMo * 12) + '/yr kept & referred';
+        }
+
+        $('m-lift-big').textContent = '+' + m.sealedPct + '%';
+        $('m-lift-sub').textContent = 'With all 4 sealed: +' + m.totalPct + '% boost';
+        $('m-lift-fill').style.width = (m.totalPct > 0 ? (m.sealedPct / m.totalPct) * 100 : 0) + '%';
+
+        // Pinned Mini-Tank Bar
+        $('pin-leak').textContent = state.visualOnly ? (m.openPct + '% leaking') : (fmt(m.openMo) + '/mo');
+        $('pin-min').textContent = m.openMo > 0 ? '-$' + (m.openMo / 43800).toFixed(2) + '/min' : '$0.00/min';
+        $('pin-lift').textContent = '+' + m.sealedPct + '% lift';
+        $('pin-count').textContent = m.sealedCount + '/4 sealed';
+        const pBtn = $('pin-action-btn');
+        if (m.sealedCount === 4) {
+          pBtn.textContent = 'Reset';
+          pBtn.classList.add('reset');
+        } else {
+          pBtn.textContent = 'Seal All';
+          pBtn.classList.remove('reset');
+        }
+
+        // Tank Spout Tappable Mini-Tags
+        $('spout-tags').innerHTML = ind.leaks.map(function (l, i) {
+          const s = state.sealed[i];
+          return '<button class="spout-tag ' + (s ? 'sealed' : '') + '" onclick="toggleLeak(' + i + ')" title="' + l.title + '">' + (s ? '&#10003; ' : '') + (i + 1) + '</button>';
+        }).join('');
+
+        // 4 Tappable Leak Cards
+        $('leak-cards').innerHTML = ind.leaks.map(function (l, i) {
+          const s = state.sealed[i];
+          const mo = state.monthlyRev * (l.pct / 100);
+          const perMin = (mo / 43800).toFixed(2);
+          const impactText = state.visualOnly
+            ? (l.pct + '% revenue impact')
+            : ((s ? '+' : '-') + fmt(mo) + '/mo · $' + perMin + '/min (' + l.pct + '%)');
+          return (
+            '<div class="leak-card ' + (s ? 'sealed' : '') + '" onclick="toggleLeak(' + i + ')" role="button" tabindex="0">' +
+              '<div class="lc-top">' +
+                '<div class="lc-num-title">' +
+                  '<span class="lc-num">' + (i + 1) + '</span>' +
+                  '<span class="lc-title">' + l.title + '</span>' +
+                '</div>' +
+                '<span class="tap-pill">' + (s ? 'SEALED &#10003;' : 'TAP TO SEAL') + '</span>' +
+              '</div>' +
+              '<div class="lc-line"><strong style="color:var(--coral);">What happens:</strong> ' + l.happens + '</div>' +
+              '<div class="lc-line"><strong style="color:var(--purple-light);">Jellocat fix:</strong> ' + l.fix + '</div>' +
+              '<div class="lc-meta">' +
+                '<span style="color:' + (s ? 'var(--mint)' : 'var(--coral)') + ';">' + impactText + '</span>' +
+                '<span style="color:var(--muted);">' + (s ? 'Kept &amp; compounding' : 'Leaking every month') + '</span>' +
+              '</div>' +
+              '<div class="lc-source">Source: ' + l.source + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        // Bottom Sources Box
+        $('bottom-sources').innerHTML =
+          '<strong>Industry Benchmarks (' + ind.name + '):</strong> ' + ind.sourceSummary +
+          '<br/>Modeled estimates based on published industry benchmarks. Actual leak size varies by business.';
+      }
+
+      function safeSizeCanvas(id, fw, fh) {
+        try {
+          const c = $(id);
+          if (!c) return null;
+          const r = c.parentElement ? c.parentElement.getBoundingClientRect() : { width: fw, height: fh };
+          const w = r.width > 0 ? Math.round(r.width) : fw;
+          const h = r.height > 0 ? Math.round(r.height) : fh;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+            c.width = Math.round(w * dpr);
+            c.height = Math.round(h * dpr);
+          }
+          const ctx = c.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          return { ctx: ctx, w: w, h: h };
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function drawRoundRect(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function drawTank(canvasId, isMini) {
+        const s = safeSizeCanvas(canvasId, isMini ? 76 : 320, isMini ? 58 : 236);
+        if (!s) return;
+        const ctx = s.ctx, w = s.w, h = s.h;
+        ctx.clearRect(0, 0, w, h);
+
+        const tx = isMini ? 6 : 16;
+        const ty = isMini ? 10 : 34;
+        const tw = isMini ? w - 24 : Math.max(120, w - 82);
+        const th = isMini ? h - 14 : h - 48;
+        const waterY = ty + th * (1 - tankSim.level);
+        const inX = tx + tw * 0.5;
+
+        // Top inflow pipe
+        if (!isMini) {
+          ctx.fillStyle = '#C4ADFF';
+          ctx.font = '700 10px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText('NEW CUSTOMERS', inX, 14);
+        }
+        ctx.strokeStyle = 'rgba(155, 116, 255, 0.65)';
+        ctx.lineWidth = isMini ? 2 : 4;
+        ctx.beginPath();
+        ctx.moveTo(inX, isMini ? 0 : 19);
+        ctx.lineTo(inX, waterY + 3);
+        ctx.stroke();
+
+        if (!isMini) {
+          for (let i = 0; i < tankSim.inflow.length; i++) {
+            const dy = 20 + tankSim.inflow[i] * Math.max(8, waterY - 18);
+            ctx.beginPath();
+            ctx.arc(inX, dy, 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+          }
+        }
+
+        // Tank body & clipped waving purple liquid
+        drawRoundRect(ctx, tx, ty, tw, th, isMini ? 6 : 14);
+        ctx.fillStyle = '#12121A';
+        ctx.fill();
+
+        ctx.save();
+        drawRoundRect(ctx, tx, ty, tw, th, isMini ? 6 : 14);
+        ctx.clip();
+
+        const grad = ctx.createLinearGradient(0, waterY, 0, ty + th);
+        grad.addColorStop(0, '#9B74FF');
+        grad.addColorStop(1, '#5D32D6');
+
+        ctx.beginPath();
+        ctx.moveTo(tx, ty + th);
+        const step = isMini ? 4 : 6;
+        const amp = isMini ? 2.2 : 4.2;
+        for (let x = 0; x <= tw; x += step) {
+          ctx.lineTo(tx + x, waterY + Math.sin(x * 0.07 + tankSim.wave) * amp);
+        }
+        ctx.lineTo(tx + tw, ty + th);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.restore();
+
+        drawRoundRect(ctx, tx, ty, tw, th, isMini ? 6 : 14);
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = isMini ? 1.2 : 2;
+        ctx.stroke();
+
+        if (!isMini) {
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '800 22px monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(Math.round(tankSim.level * 100) + '%', tx + tw / 2, ty + th - 24);
+          ctx.fillStyle = 'rgba(255,255,255,0.75)';
+          ctx.font = '700 9.5px sans-serif';
+          ctx.fillText('KEPT IN TANK', tx + tw / 2, ty + th - 10);
+        }
+
+        // 4 Spouts on right wall
+        const spoutX = tx + tw;
+        const pad = isMini ? 6 : 14;
+        const usableH = th - pad * 2;
+        const drops = isMini ? tankSim.miniDroplets : tankSim.droplets;
+
+        for (let i = 0; i < 4; i++) {
+          const sy = ty + pad + usableH * ((i + 0.5) / 4);
+          const sealed = state.sealed[i];
+          const len = isMini ? 7 : 18;
+
+          ctx.strokeStyle = sealed ? '#34D399' : '#FF5C5C';
+          ctx.lineWidth = isMini ? 1.8 : 3;
+          ctx.beginPath();
+          ctx.moveTo(spoutX, sy);
+          ctx.lineTo(spoutX + len, sy);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(spoutX + len, sy, isMini ? (sealed ? 2.6 : 2.2) : (sealed ? 6.5 : 5.5), 0, Math.PI * 2);
+          ctx.fillStyle = sealed ? '#34D399' : '#FF5C5C';
+          ctx.fill();
+
+          if (!sealed && Math.random() < (isMini ? 0.35 : 0.6)) {
+            drops.push({
+              x: spoutX + len + 2,
+              y: sy,
+              vx: (isMini ? 0.6 : 1.4) + Math.random() * (isMini ? 0.6 : 1.5),
+              vy: -0.4 + Math.random() * 0.6,
+              r: isMini ? 1.3 : (2 + Math.random() * 1.8),
+              a: 1
+            });
+          }
+        }
+
+        for (let i = drops.length - 1; i >= 0; i--) {
+          const d = drops[i];
+          d.x += d.vx; d.y += d.vy; d.vy += isMini ? 0.08 : 0.15; d.a -= 0.03;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 92, 92, ' + Math.max(0, d.a) + ')';
+          ctx.fill();
+          if (d.y > h || d.a <= 0) drops.splice(i, 1);
+        }
+      }
+
+      // IntersectionObserver for zero-jitter pinned mini-tank
+      function updatePinnedBarVisibility() {
+        const show = state.tab === 1 && state.tankPinned;
+        $('pinned-bar').classList.toggle('visible', show);
+      }
+
+      function setupTankObserver() {
+        try {
+          if ('IntersectionObserver' in window) {
+            const obs = new IntersectionObserver(function (entries) {
+              state.tankPinned = !entries[0].isIntersecting;
+              updatePinnedBarVisibility();
+            }, { threshold: 0.05 });
+            obs.observe($('full-tank-card'));
+          }
+        } catch (e) {}
+      }
+
+      // =======================================================
+      // TAB 2 · CALCULATOR (REVENUE-BAND SCALING)
+      // =======================================================
+      window.setStage = function (key) {
+        if (!STAGES[key]) return;
+        state.stage = key;
+        ['launch', 'growth', 'partner'].forEach(function (k) {
+          $('stage-' + k).classList.toggle('selected', k === key);
+        });
+        renderCalculatorUI();
+      };
+
+      window.toggleCompare = function () {
+        const body = $('compare-body');
+        const open = body.classList.toggle('open');
+        $('compare-arrow').innerHTML = open ? 'HIDE &#9652;' : 'TAP TO VIEW &#9662;';
+      };
+
+      function getBandWeights(rev, indKey) {
+        let base, bandLabel;
+        if (rev < 50000) {
+          base = [44, 30, 16, 10];
+          bandLabel = 'Starter Band (<$50k/mo)';
+        } else if (rev < 200000) {
+          base = [30, 30, 20, 20];
+          bandLabel = 'Growth Band ($50k–$199k/mo)';
+        } else {
+          base = [20, 24, 24, 32];
+          bandLabel = 'Scale Band ($200k–$500k+/mo)';
+        }
+        const bias = INDUSTRIES[indKey].areaBias;
+        let weights = base.map(function (w, i) { return Math.max(5, w + bias[i]); });
+        const sum = weights.reduce(function (a, b) { return a + b; }, 0);
+        weights = weights.map(function (w) { return Math.round((w / sum) * 100); });
+        const diff = 100 - weights.reduce(function (a, b) { return a + b; }, 0);
+        weights[0] += diff;
+        return { weights: weights, bandLabel: bandLabel };
+      }
+
+      function calcBudgetFor(rev, stageKey) {
+        const st = STAGES[stageKey];
+        const raw = roundTo50(rev * st.pct);
+        return { raw: raw, budget: Math.max(st.min, raw), floorHit: raw < st.min };
+      }
+
+      function renderCalculatorUI() {
+        const ind = INDUSTRIES[state.ind];
+        const st = STAGES[state.stage];
+        const rev = state.monthlyRev;
+        const b = calcBudgetFor(rev, state.stage);
+        const bw = getBandWeights(rev, state.ind);
+        const totalLeakPct = ind.leaks.reduce(function (s, l) { return s + l.pct; }, 0);
+
+        // Amber floor note (ONLY when minimum kicks in)
+        const amber = $('c2-amber');
+        if (b.floorHit) {
+          amber.style.display = 'block';
+          amber.textContent = 'At ' + fmt(rev) + '/mo, ' + Math.round(st.pct * 100) + '% is ' + fmt(b.raw) + '/mo, which is below the ' + fmt(st.min) + '/mo minimum for ' + st.name + '. Showing the ' + fmt(st.min) + '/mo core system floor.';
+        } else {
+          amber.style.display = 'none';
+        }
+
+        $('c2-band-label').textContent = bw.bandLabel;
+
+        // Compute exact dollar split summing to b.budget
+        let amounts = bw.weights.map(function (pct) { return Math.round(b.budget * (pct / 100)); });
+        const amtDiff = b.budget - amounts.reduce(function (x, y) { return x + y; }, 0);
+        amounts[0] += amtDiff;
+
+        // Conservative modeled value carried forward (anchored to industry leak recovery)
+        const totalRecoverable = rev * (totalLeakPct / 100) * 0.65;
+
+        bw.weights.forEach(function (pct, i) {
+          $('seg-' + i).style.width = pct + '%';
+        });
+
+        $('c2-areas').innerHTML = AREA_META.map(function (area, i) {
+          const amt = amounts[i];
+          const pct = bw.weights[i];
+          const perMin = (amt / 43800).toFixed(2);
+          const carryVal = Math.round(totalRecoverable * area.carryMult);
+          return (
+            '<div class="area-row">' +
+              '<div class="area-top">' +
+                '<div style="display:flex; gap:8px;">' +
+                  '<span class="area-dot" style="background:' + area.color + ';"></span>' +
+                  '<div>' +
+                    '<div class="area-name">' + area.name + ' <span class="mono" style="font-size:11.5px; color:var(--purple-light);">(' + pct + '%)</span></div>' +
+                    '<div class="area-sub">' + area.sub + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="area-right">' +
+                  '<div class="area-amt">' + fmt(amt) + '/mo</div>' +
+                  '<div class="area-rate">$' + perMin + '/min</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="carry-pill">Carries ~' + fmt(carryVal) + '/mo forward</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        // $100k vs $500k Quick Compare Table
+        const b100 = calcBudgetFor(100000, state.stage).budget;
+        const b500 = calcBudgetFor(500000, state.stage).budget;
+        const w100 = getBandWeights(100000, state.ind).weights;
+        const w500 = getBandWeights(500000, state.ind).weights;
+        $('compare-tbody').innerHTML = AREA_META.map(function (area, i) {
+          return (
+            '<tr>' +
+              '<td>' + area.name + '</td>' +
+              '<td class="num">' + w100[i] + '% (' + fmt(b100 * w100[i] / 100) + ')</td>' +
+              '<td class="num" style="color:var(--purple-light);">' + w500[i] + '% (' + fmt(b500 * w500[i] / 100) + ')</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        // Signature Electric Purple Card
+        $('pc-kicker').textContent = 'JELLOCAT BENCHMARK · ' + ind.name.toUpperCase();
+        $('pc-price').innerHTML = fmt(b.budget) + '<span style="font-size:16px; font-weight:700;">/mo</span>';
+        $('pc-rate').textContent = '$' + (b.budget / 43800).toFixed(2) + '/min · ' + fmt(b.budget / 30) + '/day';
+        $('pc-rev').textContent = fmt(rev) + '/mo';
+        $('pc-stage').textContent = st.name + ' (' + Math.round(st.pct * 100) + '%)';
+        $('pc-lift').textContent = '+' + totalLeakPct + '%';
+      }
+
+      // =======================================================
+      // SHARED BOOTH LEAD MODAL
+      // =======================================================
+      function renderLeadsUI() {
+        const leads = loadLeads();
+        $('top-lead-count').textContent = leads.length;
+        $('btn-toggle-leads').innerHTML = 'Saved Leads (' + leads.length + ') &#9662;';
+        const list = $('leads-list');
+        if (!leads.length) {
+          list.innerHTML = '<div class="lead-row">No leads saved yet.</div>';
+        } else {
+          list.innerHTML = leads.slice().reverse().map(function (l) {
+            return '<div class="lead-row"><strong>' + l.name + '</strong>' + (l.role ? ' · ' + l.role : '') + '<br/>' + l.contact + '</div>';
+          }).join('');
+        }
+      }
+
+      window.openModal = function () {
+        const ind = INDUSTRIES[state.ind];
+        const m = getLeakMetrics();
+        const b = calcBudgetFor(state.monthlyRev, state.stage);
+        $('modal-snap').textContent =
+          ind.name + ' · ' + fmt(state.monthlyRev) + '/mo · ' +
+          m.sealedCount + '/4 Leaks Sealed (+' + m.sealedPct + '% lift) · ' +
+          STAGES[state.stage].name + ' (' + fmt(b.budget) + '/mo)';
+        $('lead-form').style.display = 'block';
+        $('lead-thanks').style.display = 'none';
+        renderLeadsUI();
+        $('booth-modal').classList.add('open');
+      };
+
+      window.closeModal = function () {
+        $('booth-modal').classList.remove('open');
+      };
+
+      window.resetLeadForm = function () {
+        $('lead-form').reset();
+        $('lead-form').style.display = 'block';
+        $('lead-thanks').style.display = 'none';
+      };
+
+      window.toggleLeadsList = function () {
+        $('leads-list').classList.toggle('open');
+      };
+
+      window.submitLead = function (e) {
+        e.preventDefault();
+        const leads = loadLeads();
+        leads.push({
+          time: new Date().toISOString(),
+          industry: INDUSTRIES[state.ind].name,
+          name: $('lf-name').value.trim(),
+          role: $('lf-role').value.trim(),
+          contact: $('lf-contact').value.trim(),
+          snapshot: $('modal-snap').textContent
+        });
+        saveLeads(leads);
+        renderLeadsUI();
+        $('lead-form').style.display = 'none';
+        $('lead-thanks').style.display = 'block';
+      };
+
+      window.copyLeadsCSV = function () {
+        const leads = loadLeads();
+        const btn = $('btn-copy-csv');
+        if (!leads.length) {
+          btn.textContent = 'No leads';
+          setTimeout(function () { btn.textContent = 'Copy CSV'; }, 1400);
+          return;
+        }
+        const header = 'Time,Industry,Name,Role,Contact,Snapshot';
+        const rows = leads.map(function (l) {
+          return [l.time, l.industry, l.name, l.role, l.contact, l.snapshot].map(function (v) {
+            return '"' + String(v || '').replace(/"/g, '""') + '"';
+          }).join(',');
+        });
+        const csv = [header].concat(rows).join('\n');
+        let ok = false;
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = csv;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (e) {}
+        if (!ok) {
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(csv);
+              ok = true;
+            }
+          } catch (e) {}
+        }
+        btn.textContent = ok ? 'Copied ✓' : 'Copy failed';
+        setTimeout(function () { btn.textContent = 'Copy CSV'; }, 1600);
+      };
+
+      window.clearLeads = function () {
+        saveLeads([]);
+        renderLeadsUI();
+      };
+
+      // =======================================================
+      // 60FPS ANIMATION LOOP & INIT
+      // =======================================================
+      function tick() {
+        if (!document.hidden && state.tab === 1) {
+          tankSim.level += (tankSim.target - tankSim.level) * 0.08;
+          tankSim.wave += 0.065;
+          for (let i = 0; i < tankSim.inflow.length; i++) {
+            tankSim.inflow[i] = (tankSim.inflow[i] + 0.024) % 1;
+          }
+          drawTank('canvas-main-tank', false);
+          if (state.tankPinned) drawTank('canvas-mini-tank', true);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function init() {
+        $('rev-slider').addEventListener('input', function (e) {
+          window.setRevenue(sliderToRev(Number(e.target.value)));
+        });
+        $('rev-input').addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') window.commitRevEdit();
+        });
+
+        updateRevControls();
+        renderLeaksUI();
+        renderCalculatorUI();
+        renderLeadsUI();
+        setupTankObserver();
+
+        window.addEventListener('resize', function () {
+          if (state.tab === 1) {
+            safeSizeCanvas('canvas-main-tank', 320, 236);
+            safeSizeCanvas('canvas-mini-tank', 76, 58);
+          }
+        });
+
+        requestAnimationFrame(tick);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
